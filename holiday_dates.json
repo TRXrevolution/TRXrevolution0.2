@@ -1,0 +1,18 @@
+{
+    "RAMADHAN_START": [2026, 1, 20],
+    "IDUL_FITRI_END": [2026, 2, 25],
+    "IDUL_FITRI_DAY": [2026, 2, 22],
+
+    "IMLEK_START": [2026, 1, 16],
+    "IMLEK_END": [2026, 1, 18],
+
+    "PASKAH_START": [2026, 3, 3],
+    "PASKAH_END": [2026, 3, 6],
+    
+    "DIWALI_DAY": [2025, 9, 21],
+    "DIWALI_NAME": "Hari Raya Cahaya Hindu",
+    
+    "HANUKKAH_START": [2025, 11, 14],
+    "HANUKKAH_END": [2025, 11, 22],
+    "HANUKKAH_NAME": "Hari Raya Cahaya Yahudi"
+}

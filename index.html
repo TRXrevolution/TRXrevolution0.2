@@ -1,0 +1,1037 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TRXrevolution</title>
+ <link rel="icon" href="logo_TRXrevolution.png" type="image/png">
+<link rel="apple-touch-icon" href="logo_TRXrevolution.png">
+  <meta name="description" content="Halaman sederhana TRXrevolution." />
+  <style>
+Body.theme-light {
+  --accent-1: #ffffff;
+  --accent-2: #0077ff;
+  --accent-3: #00cc88;
+  --muted: #444;
+  --card-border: rgba(0, 0, 0, 0.15); 
+  --contact-btn-bg: rgba(0, 0, 0, 0.05); 
+  --bg-img: url('https://www.pexels.com/id-id/download/video/3129671/');
+  background: linear-gradient(180deg,#f5f7fb 0%, #e9eef8 60%);
+  color: #0b1220;
+  --link-color: #0077ff; 
+  --cc-tt: #0077ff; 
+  --toggle-color: #00abff; 
+  --nav-bg: linear-gradient(180deg, rgba(240,240,255,0.8), rgba(220,220,240,0.9));
+}
+
+body.theme-dark {
+  --card-border: rgba(255, 255, 255, 0.1); 
+  --contact-btn-bg: rgba(255, 255, 255, 0.03); 
+  --link-color: cyan;
+  --cc-tt: cyan;
+  --toggle-color: #aaf4ff; 
+  --nav-bg: linear-gradient(180deg, rgba(7,12,18,0.6), rgba(7,12,18,0.75));
+}
+
+body.theme-alt {
+  --link-color: #ff6b35; 
+  --cc-tt: #ff6b35; 
+  --toggle-color: #ff6b35; 
+  --nav-bg: linear-gradient(180deg, rgba(5,42,42,0.7), rgba(8,56,56,0.85));
+}
+
+body {
+   transition: background 0.5s ease, color 0.5s ease;
+}
+
+.back-top {
+   color: var(--link-color);
+   transition: color 0.5s ease;
+}
+
+.back-top r {
+  color: var(--cc-tt);
+  transition: color 0.5s ease;
+}
+
+.toggle-btn {
+     background: none;
+     border: none;
+     font-weight: bold;
+     cursor: pointer;
+     color: var(--toggle-color);
+     transition: color 0.5s ease;
+ }
+
+ .card, .nav-left a, header.topbar, footer {
+    transition: background 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+  }
+
+.theme-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: inline-grid;
+  place-items: center;
+  background: rgba(255,255,255,0.06);
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(2,6,23,0.35);
+  z-index: 99999;
+  backdrop-filter: blur(6px);
+  transition: transform 0.25s ease, background 0.5s ease, color 0.5s ease;
+  -webkit-tap-highlight-color: transparent;
+outline: none;
+}
+.theme-toggle:hover { transform: scale(1.08); }
+
+
+.theme-toggle svg {
+  width: 24px;
+  height: 24px;
+  opacity: 1;
+  transition: opacity 0.35s ease, transform 0.4s ease;
+}
+.theme-toggle svg.hide {
+  opacity: 0;
+  transform: scale(0.6) rotate(-45deg);
+  pointer-events: none;
+  position: absolute;
+}
+.theme-toggle svg.show {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+  html { scroll-behavior: smooth; }
+  
+    *{box-sizing:border-box}
+    body{
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+     margin:0; 
+     background:linear-gradient(180deg,#071026 0%, #071a2b 60%); color:#e6eef6; -webkit-font-smoothing:antialiased
+     }
+    .container{max-width:var(--maxw); 
+    margin:0 auto;
+     padding:18px}/* Top header with PP, name, three-dots */
+header.topbar{
+display:flex; align-items:center;  justify-content:space-between; gap:12px; padding:14px 0;}
+.brand-left{display:flex; align-items:center; gap:12px}
+.pp{width:56px; height:56px; border-radius:50%; overflow:hidden; flex:0 0 56px; border:3px solid rgba(255,255,255,0.08); background:var(--card)}
+.pp img{width:100%; height:100%; object-fit:cover; display:block}
+.brand-name{font-weight:700; font-size:18px; line-height:1}
+.brand-sub{font-size:12px; color:var(--muted)}
+
+/* three-dot menu */
+.menu-dot{
+
+background:transparent;
+ border:0; color:inherit;
+  cursor:pointer;
+   padding:8px;
+    border-radius:8px
+   
+    }
+    
+.menu-dot:focus{
+outline:2px solid rgba(255,255,255,0.08)
+
+}
+.dot-dropdown {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 6px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  box-shadow: 0 1px 10px  var(--cc-tt);
+  padding: 8px 0;
+  min-width: 300px;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 9999;
+  animation: fadeIn 0.2s ease;
+  
+}
+.dot-dropdown a {
+
+  display: block;
+  padding: 10px 14px;
+  font-size: 15px;
+  color: #d6e6f6;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+.dot-dropdown a:hover {background:#005e7044;}
+
+
+/* Animasi muncul */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-100px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeOut {
+  from   { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-100px); }
+}
+  
+.banner {
+  position: relative;
+  width: 100%;
+  height: 35vh; 
+  max-height: 300px;
+  overflow: hidden;
+  background: #000;
+  border-radius: 12px;
+}
+
+.banner .bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  object-fit: cover; 
+  object-position: center center;
+  z-index: 1;
+  transition: transform 0.4s ease;
+}
+@media (orientation: portrait) {
+  .banner {
+    height: 21vh;
+  }
+  .banner .bg {
+    transform: translate(-50%, -50%) scale(1.23);
+  }
+}
+@media (orientation: landscape) {
+  .banner {
+    height: 50vh;
+  }
+  .banner .bg {
+    transform: translate(-50%, -50%) scale(1); 
+  }
+}
+.banner .overlay {
+  position: relative;
+  margin-top: 130px;
+  z-index: 10;           
+  padding: 20px;    
+  color: #fff;
+}
+
+.banner .title {
+  font-size: 1rem;
+  font-weight: bold;
+  margin: 0; /* hilangkan jarak default */
+}
+
+.banner .small {
+  font-size: 1rem;
+  margin-top: 2px; /* rapetin jarak */
+}
+
+nav.main-nav {
+  position: sticky;
+  top: 0;
+  background: var(--nav-bg);
+  backdrop-filter: blur(3px);
+  z-index: 40;
+  margin-top: 10px;
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.nav-left a {
+  color: var(--nav-link-color);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: color 0.1s ease, background 0.1s ease;
+}
+
+.nav-left a:hover {
+  background: rgba(255,255,255,0.1);
+}
+  
+.nav-inner{
+  display:flex; 
+  gap:10px;
+  align-items:center; 
+  justify-content:space-between; 
+  padding:15px
+}
+  
+.grid{
+   display:grid;
+   grid-template-columns: 1fr 320px; 
+   gap:18px; 
+   margin-top:16px
+}
+.card{
+   background:var(--card);
+   padding:16px;
+   border-radius:12px
+}
+.lead{
+   font-size:15px; 
+   color:#dfeef8
+}
+
+.contacts{
+  display:flex; 
+  gap:12px; 
+  align-items:center; 
+  margin-top:10px;
+  flex-wrap: wrap; 
+}
+
+.contact-btn{
+  display:inline-flex; 
+  align-items:center; 
+  gap:8px; 
+  padding:8px 12px; 
+  border-radius:10px; 
+  background: var(--contact-btn-bg); /* Gunakan variabel baru */
+  text-decoration:none; 
+  color:inherit
+}
+
+.contact-btn svg{width:18px; height:18px}
+
+.contact-btn:hover {
+  background: #40fff56b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.rules ul{margin:8px 0 0 18px;color:var(--muted)}
+.rules li{margin:8px 0}
+footer{
+  color:var(--muted); 
+  font-size:13px; 
+  margin-top:22px; 
+  text-align:center
+}
+
+@media (max-width:900px){
+  .grid{grid-template-columns: 1fr;}
+  .dot-dropdown{right:12px}
+  .banner .bg{height:160px}
+}
+.submenu {
+  position: relative;
+}
+
+.submenu-btn {
+  background: none;
+  border: none;
+  color: var(--lead-color);
+  font-size: 15px;
+  padding: 10px 14px;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.submenu-btn:hover {
+  background: #005e7044;
+}
+
+.submenu-content {
+  display: none;
+  position: relative;
+  margin-top: 6px;
+  border-radius: 10px;
+  flex-direction: column;
+  padding: 6px 0;
+}
+
+.submenu-content a {
+  display: block;
+  padding: 10px 14px;
+  font-size: 15px;
+  color: var(--lead-color);
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.submenu-content a:hover {
+  background: #005e7044;
+  color: var(--lead-color);
+}
+.submenu:hover .submenu-content {
+  display: flex; 
+}
+  section[id] {
+  scroll-margin-top: 80px;
+}
+ .features {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr;
+      max-width: 1000px;
+      margin: auto;
+    }
+@keyframes highlight {
+  0%   { background-color: #555; }
+  50%  { background-color: #777; }
+  100% { background-color: transparent; }
+}
+
+.highlighted {
+  animation: highlight 3s ease;
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+#tutorials ul li {
+  margin: 5px 0;   
+  line-height: 1.6;
+}
+.lead {
+  color: var(--lead-color);
+  transition: color 0.5s ease;
+}
+body.theme-dark {
+  --lead-color: #dfeef8; 
+}
+
+body.theme-light {
+  --lead-color: #333333; 
+}
+
+body.theme-alt {
+  --lead-color: #0fb9b1; 
+}
+  .trx{
+     border: 0.5px solid #ff00345a;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      transition: transform 0.3s;
+      box-shadow: 0 0 20px rgba(255, 0, 128, 0.2);
+    }    
+    .trx h3 a {
+  text-decoration: none;  
+  color: inherit;         
+}
+.trx h3 a:hover {
+  color: #00ffff;         
+}
+.trx a.trx-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+  outline: none;            
+  -webkit-tap-highlight-color: transparent; 
+}
+
+.trx a.trx-link:focus,
+.trx a.trx-link:active {
+  outline: none;            
+  background: none;        
+}
+#keteranganTRXbot {
+  display: none;
+  transition: max-height 0.3s ease;
+  overflow-y: auto;    
+  max-height: 0;      
+  padding: 0 15px;
+  font-size: 0.9rem;
+  color: var(--lead-color);
+}
+
+/* Saat dibuka dengan JS */
+#keteranganTRXbot.open {
+  max-height: 50vh;    
+}
+
+
+li svg {
+  vertical-align: middle;
+  margin-right: 8px;
+  position: relative;
+  top: -1px;
+}
+h3 svg {
+  vertical-align: middle;
+  margin-right: 1px;
+  position: relative;
+  top: -4px;
+}
+
+
+.sample-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Jarak antar item */
+  margin-top: 15px;
+}
+
+.sample-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--card-border); 
+  transition: all 0.3s ease;
+}
+
+.sample-item:hover {
+  background: var(--bg-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.sample-item i {
+  /* Ikon file */
+  font-size: 1.2em;
+  color: var(--highlight);
+  margin-right: 12px;
+}
+
+.sample-item span {
+  /* Nama file */
+  flex-grow: 1;
+  font-weight: bold;
+}
+
+.sample-item .size {
+  /* Ukuran file */
+  font-size: 0.9em;
+  color: var(--muted);
+  margin-left: 10px;
+  min-width: 60px;
+  text-align: right;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar" role="banner">
+      <div class="brand-left">
+        <div class="pp" aria-hidden="true">         
+          <img src="logo_TRXrevolution.png" alt="Logo TRXrevolution" />
+        </div>
+        <div>
+          <div class="brand-name">TRXrevolution</div>
+          <div class="brand-sub">The music konten</div>
+        </div>
+      </div><div style="position:relative; -webkit-tap-highlight-color: transparent;
+outline: none;">
+    <button class="menu-dot" id="dotsBtn" aria-haspopup="true" aria-expanded="false" title="Menu lebih banyak" style="position:sticky"> 
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  <circle cx="12" cy="5" r="1.8" fill="currentColor"/>
+  <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+  <circle cx="12" cy="19" r="1.8" fill="currentColor"/>
+</svg> </button>
+    <div class="dot-dropdown" id="dotDropdown" role="menu" aria-label="Opsi">
+  <div class="submenu">
+  <button class="submenu-btn" id="submenuBtn">Tentang ▾</button>
+  <div class="submenu-content" id="submenuContent">
+    <a href="#tentang">TRXrevolution</a>  
+  <a href="#" onclick="toggleTRXbotKeterangan(event)">TRXbot</a>
+  <div id="keteranganTRXbot">
+    <b>Tentang TRXbot</b><br><br>
+    <b>TRXbot</b> adalah Chatbot yang dirancang untuk membantumu mengenal, belajar,
+    dan menjelajahi dunia musik elektronik secara interaktif.<br><br>
+    
+    Dikembangkan oleh komunitas <b>TRXrevolution</b>, TRXbot bukan hanya penjawab otomatis,
+    tetapi juga penghubung ke dunia musik kreatif yang terbuka untuk semua orang.
+    <a href="TRXbot.html" style="color: var(--cc-tt);">Mulai dengan TRXbot</a>   
+  </div>  
+</div>
+  <a style="color:var(--lead-color);" href="#rules">Larangan & Kebijakan</a>
+  <a style="color:var(--lead-color);" href="#contact">Kontak & Sosial</a>
+  <a style="color:var(--lead-color);" href="#faq">FAQ</a>
+</div>
+  </div>
+</header>
+  <main class="grid" role="main">
+<section class="banner" aria-label="Banner TRXrevolution">
+  <video id="video1" class="bg desktop-only" autoplay muted playsinline>
+    <source src="TRXrevolution_video_intro_one.mp4" type="video/mp4">
+  </video>
+  <video id="video2" class="bg desktop-only" loop muted playsinline style="display:none;">
+    <source src="TRXrevolution_video_intro_two.mp4" type="video/mp4">
+  </video>
+  <div class="overlay">
+    <h1 class="title">TRXrevolution</h1>
+    <div class="small">Komunitas | musik | chanel</div>
+  </div>
+</section> 
+</main>
+<nav class="main-nav" aria-label="Navigasi utama">
+  <div class="nav-inner container" style="max-width:var(--maxw);">
+    <div class="nav-left">     
+      <a href="#">Home</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#rules">Kebijakan</a>
+      <a href="#contact">Kontak</a>
+    </div><br>    
+  </div>
+</nav>    
+    <div class="features">
+         <main class="grid" >
+      <div class="trx">
+        <h3><svg fill="currentColor" viewBox="0 0 96 96" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><g  stroke-width="0"></g><g  stroke-linecap="round" stroke-linejoin="round"></g><g ><title></title><path d="M84,43.1052V42a36,36,0,0,0-72,0v1.1052A17.971,17.971,0,0,0,0,60V72A18.02,18.02,0,0,0,18,90a5.9966,5.9966,0,0,0,6-6V42a24,24,0,0,1,48,0V84a5.9966,5.9966,0,0,0,6,6A18.02,18.02,0,0,0,96,72V60A17.971,17.971,0,0,0,84,43.1052Z"></path></g></svg> DJ Remix</h3>
+        <p>Berbagai remix lagu populer dengan gaya khas.</p>
+      </div>
+      <div class="trx">
+        <h3><svg viewBox="-33 0 255 255" width="20" height="20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid" fill="#000000"><g  stroke-width="0"></g><g  stroke-linecap="round" stroke-linejoin="round"></g><g > <defs> <style> .cls-3 { fill: url(#linear-gradient-1); } .cls-4 { fill: #fc9502; } .cls-5 { fill: #fce202; } </style> <linearGradient id="linear-gradient-1" gradientUnits="userSpaceOnUse" x1="94.141" y1="255" x2="94.141" y2="0.188"> <stop offset="0" stop-color="#ff4c0d"></stop> <stop offset="1" stop-color="#fc9502"></stop> </linearGradient> </defs> <g id="fire"> <path d="M187.899,164.809 C185.803,214.868 144.574,254.812 94.000,254.812 C42.085,254.812 -0.000,211.312 -0.000,160.812 C-0.000,154.062 -0.121,140.572 10.000,117.812 C16.057,104.191 19.856,95.634 22.000,87.812 C23.178,83.513 25.469,76.683 32.000,87.812 C35.851,94.374 36.000,103.812 36.000,103.812 C36.000,103.812 50.328,92.817 60.000,71.812 C74.179,41.019 62.866,22.612 59.000,9.812 C57.662,5.384 56.822,-2.574 66.000,0.812 C75.352,4.263 100.076,21.570 113.000,39.812 C131.445,65.847 138.000,90.812 138.000,90.812 C138.000,90.812 143.906,83.482 146.000,75.812 C148.365,67.151 148.400,58.573 155.999,67.813 C163.226,76.600 173.959,93.113 180.000,108.812 C190.969,137.321 187.899,164.809 187.899,164.809 Z" id="path-1" class="cls-3" fill-rule="evenodd"></path> <path d="M94.000,254.812 C58.101,254.812 29.000,225.711 29.000,189.812 C29.000,168.151 37.729,155.000 55.896,137.166 C67.528,125.747 78.415,111.722 83.042,102.172 C83.953,100.292 86.026,90.495 94.019,101.966 C98.212,107.982 104.785,118.681 109.000,127.812 C116.266,143.555 118.000,158.812 118.000,158.812 C118.000,158.812 125.121,154.616 130.000,143.812 C131.573,140.330 134.753,127.148 143.643,140.328 C150.166,150.000 159.127,167.390 159.000,189.812 C159.000,225.711 129.898,254.812 94.000,254.812 Z" id="path-2" class="cls-4" fill-rule="evenodd"></path> <path d="M95.000,183.812 C104.250,183.812 104.250,200.941 116.000,223.812 C123.824,239.041 112.121,254.812 95.000,254.812 C77.879,254.812 69.000,240.933 69.000,223.812 C69.000,206.692 85.750,183.812 95.000,183.812 Z" id="path-3" class="cls-5" fill-rule="evenodd"></path> </g> </g></svg> EDM Vibes</h3>
+        <p>EDM, Future Bass, Trap, dan genre favorit kamu hadir di sini.</p>
+      </div>
+     <div class="trx">
+  <a href="TRXbot_info.html" class="trx-link">
+    <h3><svg viewBox="0 0 24 24" fill="none"
+  width="20" height="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="0"></g><g  stroke-linecap="round" stroke-linejoin="round"></g><g> <path d="M3 5V20.7929C3 21.2383 3.53857 21.4614 3.85355 21.1464L7.70711 17.2929C7.89464 17.1054 8.149 17 8.41421 17H19C20.1046 17 21 16.1046 21 15V5C21 3.89543 20.1046 3 19 3H5C3.89543 3 3 3.89543 3 5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M15 12C14.2005 12.6224 13.1502 13 12 13C10.8498 13 9.79952 12.6224 9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M9 8.01953V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M15 8.01953V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg> TRXbot</h3>
+    <p>
+      Chatbot musik sederhana yang sedang belajar menjadi asisten musik pintar. 
+    </p>
+  </a>
+</div>
+      <div class="trx">
+        <h3><svg viewBox="0 0 24 24" fill="none" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="0"></g><g  stroke-linecap="round" stroke-linejoin="round"></g><g> <rect width="24" height="24" ></rect> <path d="M20 11.5H3V20.5C3 21.0523 3.44772 21.5 4 21.5H20C20.5523 21.5 21 21.0523 21 20.5V12.5C21 11.9477 20.5523 11.5 20 11.5Z" stroke="currentColor" stroke-linejoin="round"></path> <path d="M1.59998 7.40002L17.5747 1.58568C18.0937 1.39679 18.6676 1.66438 18.8565 2.18335L19.5405 4.06274C19.7294 4.58172 19.4618 5.15556 18.9428 5.34445L2.96806 11.1588L1.59998 7.40002Z" stroke="currentColor" stroke-linejoin="round"></path> <path d="M15.6954 2.26973L15.1841 6.71254" stroke="currentColor"></path> <path d="M11.9366 3.6378L11.4253 8.08061" stroke="currentColor"></path> <path d="M8.17785 5.00589L7.66654 9.4487" stroke="currentColor"></path> <path d="M4.41906 6.37397L3.90775 10.8168" stroke="currentColor"></path> </g></svg> Visual Keren</h3>
+        <p>Video dengan efek visual yang memukau, pas buat party!</p>
+      </div>
+    </div>
+  </section>  
+<hr style="border: none; border-top: 2px solid #ff004936; margin: 2rem 0;">  
+  <main class="grid" role="main">
+<section id="tentang">
+    <h2 style="text-align:center; color: var(--highlight);">Tentang TRXrevolution</h2>
+TRXrevolution adalah sebuah platform digital berbasis musik yang berfokus pada produksi musik elektronik, khususnya genre EDM (Electronic Dance Music), remix DJ, dan pembuatan beat modern. Website ini didirikan dengan tujuan
+  <span id="dots">...</span>
+  <span id="more" style="display: none;">
+ utama untuk mendukung dan menginspirasi siapa saja — baik pemula maupun yang sudah berpengalaman — yang ingin menciptakan karya musik secara mandiri, kreatif, dan profesional.
+<br>
+<br>
+
+<h3>Dilarang:</h3>
+<ul>
+    <li>Reupload konten TRXrevolution tanpa izin.</li>
+    <li>Menyebarkan konten premium secara ilegal.</li>
+    <li>Menggunakan nama TRXrevolution tanpa persetujuan resmi.</li>
+    <li>Mengkomersialkan template, *sample*, atau aset digital milik TRXrevolution tanpa perjanjian tertulis.</li>
+</ul>
+
+<a class="toggle-btn" style="font-size:15px; text-decoration:none;" href="#rules">Selengkapnya ▼</a>
+<br>
+<br>
+
+<h3>Diperbolehkan:</h3>
+<ul>
+    <li>Berbagi karya sendiri yang dibuat dari inspirasi atau pelajaran dari TRXrevolution.</li>
+    <li>Menggunakan template untuk **belajar** dan **remix pribadi** (non-komersial).</li>
+    <li>Berkolaborasi bersama dengan menyebut sumber TRXrevolution secara jelas.</li>
+    <li>Menggunakan hasil karya yang dibuat secara mandiri dan original untuk tujuan komersial.</li>
+</ul>
+
+<a class="toggle-btn" style="font-size:15px; text-decoration:none;" href="#rules">Selengkapnya ▼</a>
+<br>
+<br>
+Kami percaya kamu bisa tumbuh menjadi kreator musik digital yang keren, unik, dan penuh semangat!</span><button onclick="toggleText()" id="toggleBtn" class="toggle-btn">
+  Tampilkan selebihnya
+</button>
+<hr style="border: none; border-top: 2px solid #ff004936; margin: 2rem 0;">  
+<section  class="card"  id="tutorials" style="margin-top:50px">
+  <h4 class="back-top">Fitur TRXrevolution</h4>
+ <ul>
+  <li>
+    <svg width="20" height="20" viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg">
+      <path d="M20,16a2.9,2.9,0,0,0-3-3v6"        style="fill:none;stroke:#2ca9bc;stroke-linecap:round;stroke-linejoin:round;stroke-width:2;"></path>
+      <path d="M17,19a2,2,0,1,1-2-2A2,2,0,0,1,17,19ZM8,11h5M8,15h3"        style="fill:none;stroke:#2ca9bc;stroke-linecap:round;stroke-linejoin:round;stroke-width:2;"></path>
+      <path d="M9,19H5a1,1,0,0,1-1-1V4A1,1,0,0,1,5,3H16a1,1,0,0,1,1,1V9"        style="fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2;"></path>
+    </svg>
+    Playlist & Remix DJ yang khas 
+  </li>
+  <li><svg viewBox="0 0 24 24" fill="none"
+  width="20" height="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="0"></g><g  stroke-linecap="round" stroke-linejoin="round"></g><g> <path d="M3 5V20.7929C3 21.2383 3.53857 21.4614 3.85355 21.1464L7.70711 17.2929C7.89464 17.1054 8.149 17 8.41421 17H19C20.1046 17 21 16.1046 21 15V5C21 3.89543 20.1046 3 19 3H5C3.89543 3 3 3.89543 3 5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M15 12C14.2005 12.6224 13.1502 13 12 13C10.8498 13 9.79952 12.6224 9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M9 8.01953V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M15 8.01953V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg> TRXbot – Chatbot musik interaktif</li>
+  <li><svg viewBox="0 0 24 24" fill="none" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><g stroke-width="0"></g><g  stroke-linecap="round" stroke-linejoin="round"></g><g> <rect width="24" height="24" ></rect> <path d="M20 11.5H3V20.5C3 21.0523 3.44772 21.5 4 21.5H20C20.5523 21.5 21 21.0523 21 20.5V12.5C21 11.9477 20.5523 11.5 20 11.5Z" stroke="currentColor" stroke-linejoin="round"></path> <path d="M1.59998 7.40002L17.5747 1.58568C18.0937 1.39679 18.6676 1.66438 18.8565 2.18335L19.5405 4.06274C19.7294 4.58172 19.4618 5.15556 18.9428 5.34445L2.96806 11.1588L1.59998 7.40002Z" stroke="currentColor" stroke-linejoin="round"></path> <path d="M15.6954 2.26973L15.1841 6.71254" stroke="currentColor"></path> <path d="M11.9366 3.6378L11.4253 8.08061" stroke="currentColor"></path> <path d="M8.17785 5.00589L7.66654 9.4487" stroke="currentColor"></path> <path d="M4.41906 6.37397L3.90775 10.8168" stroke="currentColor"></path> </g></svg>Visual & video efek keren untuk vibes party</li>
+  <li><svg width="22" height="22" viewBox="-7.6 -7.6 35.20 35.20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000" transform="matrix(-1, 0, 0, 1, 0, 0)"><g  stroke-width="0"></g><g  stroke-linecap="round" stroke-linejoin="round"></g><g> <title>moon [#1253]</title> <desc>Created with Sketch.</desc> <defs> </defs> <g id="Page-1" stroke-width="0.0002" fill="currentColor" fill-rule="evenodd"> <g id="Dribbble-Light-Preview" transform="translate(-420.000000, -2559.000000)" > <g id="icons" transform="translate(56.000000, 160.000000)"> <path d="M381.827719,2410.752 C381.821713,2410.728 381.811702,2410.706 381.804695,2410.682 C381.115972,2408.036 378.306021,2406.23 375.261825,2407.309 C372.313729,2408.354 372.214625,2410.595 372.043446,2412.104 C371.986386,2412.607 371.549927,2412.979 371.043396,2412.979 C370.584914,2412.979 370.213524,2412.669 370.089394,2412.253 C370.055358,2412.155 370.031333,2412.054 370.034336,2411.943 L370.055358,2411.178 C369.728014,2411.055 369.376645,2410.979 369.005256,2410.979 C367.167326,2410.979 365.709795,2412.636 366.052155,2414.533 C366.182291,2415.254 366.60974,2415.943 367.353521,2416.429 L367.353521,2416.429 C367.899094,2416.786 368.59983,2417 369.168427,2417 L376.93358,2417 L377.013664,2417 L377.013664,2416.974 C380.135943,2416.924 382.622554,2414.01 381.827719,2410.752 M377.520196,2405.005 C379.133891,2405.127 380.585415,2405.795 381.703589,2406.824 C381.110967,2404.692 379.659442,2402.915 377.741428,2401.894 C377.826518,2402.895 377.787477,2403.872 377.520196,2405.005 M383.841834,2410.678 C383.920917,2411.1 383.965964,2411.536 383.965964,2411.981 C383.965964,2415.81 381.017869,2418.919 377.013664,2418.979 C377.013664,2418.979 376.994644,2418.985 376.984634,2418.987 C376.994644,2418.987 377.003654,2419 377.013664,2419 L369.005256,2419 C366.241353,2419 364,2416.751 364,2413.989 C364,2413.256 364.167176,2412.554 364.451474,2411.926 C364.239251,2411.247 364.084088,2410.544 364.022023,2409.811 C364.491516,2410.061 364.997047,2410.248 365.515591,2410.402 C366.770909,2409.18 368.623855,2408.618 370.546874,2409.246 C371.411782,2407.212 373.20967,2405.688 375.401972,2405.178 C376.050653,2403.152 375.874468,2400.931 374.844387,2399 C379.905701,2399.429 384,2403.67 384,2408.957 C384,2409.544 383.938936,2410.118 383.841834,2410.678 M370.259573,2402.427 C370.698033,2402.091 370.78112,2401.463 370.443766,2401.025 C370.107413,2400.587 369.478753,2400.504 369.040292,2400.841 C368.601832,2401.177 368.519746,2401.805 368.856099,2402.243 C369.192452,2402.681 369.821112,2402.763 370.259573,2402.427 M369.672957,2404.645 C369.234496,2404.982 369.15241,2405.609 369.488763,2406.047 C369.825116,2406.485 370.453776,2406.568 370.892237,2406.231 C371.330697,2405.895 371.412783,2405.267 371.07643,2404.829 C370.740077,2404.391 370.111417,2404.309 369.672957,2404.645 M365.680765,2405.679 C365.343411,2405.241 365.426498,2404.613 365.864958,2404.277 C366.303419,2403.941 366.931078,2404.023 367.268432,2404.461 C367.604785,2404.899 367.522699,2405.527 367.084238,2405.863 C366.645778,2406.2 366.017118,2406.117 365.680765,2405.679" id="moon-[#1253]"> </path> </g> </g></g></g></svg>Mode Gelap/Terang untuk kenyamanan</li>
+  <li><svg  version="1.1" id="Capa_1" width="18" height="18" xmlns="http://www.w3.org/2000/svg" fill="currentColor" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 48.832 48.832" xml:space="preserve"><g  stroke-width="0"></g><g  stroke-linecap="round" stroke-linejoin="round"></g><g > <g> <g id="Layer_20_51_"> <g> <polygon points="15.42,32.814 22.23,32.814 22.23,34.385 15.42,34.385 15.42,35.68 36.838,35.68 36.838,34.385 28.898,34.385 28.898,32.814 37.729,32.814 37.729,29.227 15.42,29.227 "></polygon> <polygon points="9.489,11.231 41.957,11.231 41.957,24.209 44.739,24.209 44.739,8.449 6.707,8.449 6.707,17.14 9.489,17.14 "></polygon> <path d="M0,39.799h14.523V18.013H0V39.799z M7.568,38.705c-0.386,0-0.7-0.312-0.7-0.699c0-0.386,0.314-0.699,0.7-0.699 c0.387,0,0.699,0.312,0.699,0.699S7.955,38.705,7.568,38.705z M2.1,20.113h10.325l-0.001,16.072H2.1V20.113z"></path> <path d="M38.715,25.046v15.337h10.117V25.046H38.715z M43.979,25.68c0.121,0,0.22,0.101,0.22,0.221 c0,0.121-0.099,0.222-0.22,0.222c-0.123,0-0.223-0.101-0.223-0.222C43.756,25.78,43.855,25.68,43.979,25.68z M42.665,26.416 h2.623v0.212h-2.623V26.416z M43.891,39.721c-0.291,0-0.524-0.236-0.524-0.525c0-0.29,0.233-0.524,0.524-0.524 c0.289,0,0.525,0.234,0.525,0.524C44.416,39.484,44.18,39.721,43.891,39.721z M47.369,37.915 c-2.368,0.013-6.016,0.022-7.189,0.012V27.382l7.189-0.001V37.915z"></path> </g> </g> </g> </g></svg> Tampilan mobile friendly</li>
+  <li><svg viewBox="0 0 24 24" fill="none" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><g  stroke-width="0"></g><g  stroke-linecap="round" stroke-linejoin="round"></g><g ><path d="M12 12V19M12 19L9.75 16.6667M12 19L14.25 16.6667M6.6 17.8333C4.61178 17.8333 3 16.1917 3 14.1667C3 12.498 4.09438 11.0897 5.59198 10.6457C5.65562 10.6268 5.7 10.5675 5.7 10.5C5.7 7.46243 8.11766 5 11.1 5C14.0823 5 16.5 7.46243 16.5 10.5C16.5 10.5582 16.5536 10.6014 16.6094 10.5887C16.8638 10.5306 17.1284 10.5 17.4 10.5C19.3882 10.5 21 12.1416 21 14.1667C21 16.1917 19.3882 17.8333 17.4 17.8333" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></g></svg>Sample remix gratis untuk belajar</li>
+  <li><svg viewBox="0 0 24 24" fill="none" width="18" height="18" xmlns="http://www.w3.org/2000/svg"><g  stroke-width="0"></g><g  stroke-linecap="round" stroke-linejoin="round"></g><g> <path d="M17 3.33782C15.5291 2.48697 13.8214 2 12 2C6.47715 2 2 6.47715 2 12C2 13.5997 2.37562 15.1116 3.04346 16.4525C3.22094 16.8088 3.28001 17.2161 3.17712 17.6006L2.58151 19.8267C2.32295 20.793 3.20701 21.677 4.17335 21.4185L6.39939 20.8229C6.78393 20.72 7.19121 20.7791 7.54753 20.9565C8.88837 21.6244 10.4003 22 12 22C17.5228 22 22 17.5228 22 12C22 10.1786 21.513 8.47087 20.6622 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path> <path d="M8 12H8.009M11.991 12H12M15.991 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg> Kontak cepat ke channel sosial</li>
+</ul>
+</section>
+    <section class="card" id="samples" style="margin-top:22px">
+        <h4 style="color:var(--highlight);">Sample Pack</h4>
+        <p>Unduh berbagai sampel, aset, dan *pack* eksklusif dari TRXrevolution di sini. Semua file tersedia gratis untuk penggunaan non-komersial!</p>       
+        <div class="sample-list">
+            <a href="info.html" class="sample-item" target="_blank" >
+                <i class="fas fa-file-archive"></i>
+                <span>Kick Pack Vol. 1</span>
+                <span class="size">4.5 MB</span>
+            </a>
+            <a href="info.html" class="sample-item" target="_blank" >
+                <i class="fas fa-file-archive"></i>
+                <span>Loop Collection 2025</span>
+                <span class="size">12.1 MB</span>
+            </a>
+            <a href="info.html" class="sample-item" target="_blank">
+                <i class="fas fa-file-archive"></i>
+                <span>Vocal Acapella</span>
+                <span class="size">2.8 MB</span>
+            </a>
+        </div>
+    </section>    
+<section id="rules" class="rules" style="margin-top:12px">
+  <h4 style="color:#ff4900;">Larangan & Kebijakan</h4>
+
+  <p class="lead">
+    Aturan berikut dibuat untuk menjaga keamanan, kenyamanan, dan kualitas interaksi seluruh anggota komunitas.
+    Setiap anggota wajib mematuhinya selama berpartisipasi di platform ini.
+  </p>
+
+  <ul>
+
+    <!-- Konten Ilegal -->
+    <li>
+      <strong>Dilarang menyebarkan konten ilegal atau merugikan.</strong><br>
+      Termasuk, namun tidak terbatas pada:
+      <ul>
+        <li>file bajakan, cheat, crack, atau materi berhak cipta tanpa izin,</li>
+        <li>penipuan, scam, phishing, judi, atau aktivitas mencurigakan,</li>
+        <li>virus, malware, atau tautan berbahaya.</li>
+      </ul>
+      <em>Alasan:</em> Untuk melindungi anggota dari kerugian finansial, kerusakan perangkat, dan risiko hukum.
+    </li>
+
+    <!-- Bahasa & Etika -->
+    <li style="margin-top:10px;">
+      <strong>Jaga bahasa — tidak menghina/menyebar ujaran kebencian.</strong><br>
+      Larangan mencakup:
+      <ul>
+        <li>caci-maki, kata kasar, atau merendahkan seseorang,</li>
+        <li>provokasi, ancaman, atau intimidasi,</li>
+        <li>komentar yang menyinggung SARA atau menyerang kelompok tertentu.</li>
+      </ul>
+      <em>Alasan:</em> Agar ruang komunitas tetap ramah, positif, dan nyaman bagi seluruh anggota.
+    </li>
+
+    <!-- Spam & Promosi -->
+    <li style="margin-top:10px;">
+      <strong>Jangan spam atau melakukan promosi tanpa izin.</strong><br>
+      Termasuk:
+      <ul>
+        <li>mengirim pesan berulang dalam waktu singkat,</li>
+        <li>mengirim iklan atau link afiliasi tanpa izin,</li>
+        <li>menampilkan promosi produk/jasa tanpa persetujuan admin.</li>
+      </ul>
+      <em>Alasan:</em> Untuk menjaga keteraturan dan mencegah penyalahgunaan ruang komunitas.
+    </li>
+
+    <!-- Privasi -->
+    <li style="margin-top:10px;">
+      <strong>Hormati privasi sesama anggota.</strong><br>
+      Dilarang membagikan:
+      <ul>
+        <li>nomor telepon, alamat rumah, foto pribadi, atau identitas tanpa izin,</li>
+        <li>chat pribadi atau percakapan internal,</li>
+        <li>data sensitif lain yang dapat membahayakan anggota.</li>
+      </ul>
+      <em>Alasan:</em> Untuk menjaga keamanan data pribadi dan menghindari penyalahgunaan informasi.
+    </li>
+
+  </ul>
+
+  <p style="margin-top:12px; color:var(--muted);">
+    <strong>Catatan:</strong> Pelanggaran dapat dikenakan tindakan berupa peringatan,
+    pembatasan akses, hingga penghapusan akun tergantung tingkat pelanggaran.
+  </p>
+
+  <p style="margin-top:4px; color:var(--muted);">
+    Kebijakan dapat diperbarui sewaktu-waktu. Silakan cek bagian “Kebijakan” secara berkala
+    untuk mengetahui perubahan terbaru.
+  </p>
+</section>
+        <section id="faq" style="margin-top:12px">
+  <h4 class="back-top">FAQ TRXrevolution</h4>
+
+  <div class="faq-item" style="margin-bottom:12px;">
+    <p style="color:var(--muted);">
+      <strong>Q: Bagaimana cara gabung komunitas?</strong><br>
+      A: Kamu bisa menghubungi admin melalui WhatsApp yang tersedia di halaman utama.
+      Selain itu, kamu dapat mengikuti link YouTube resmi untuk melihat informasi pendaftaran,
+      persyaratan, dan langkah-langkah bergabung.
+    </p>
+  </div>
+
+  <div class="faq-item" style="margin-bottom:12px;">
+    <p style="color:var(--muted);">
+      <strong>Q: Apakah ada biaya pendaftaran?</strong><br>
+      A: Biaya dapat berbeda tergantung program atau periode tertentu.
+      Admin akan memberikan informasi lengkap sebelum kamu memutuskan untuk mendaftar.
+    </p>
+  </div>
+
+  <div class="faq-item" style="margin-bottom:12px;">
+    <p style="color:var(--muted);">
+      <strong>Q: Apa saja manfaat bergabung di komunitas?</strong><br>
+      A: Kamu akan mendapatkan akses ke informasi eksklusif, kegiatan komunitas,
+      materi edukasi, sesi diskusi, dan dukungan dari anggota lain.
+      Beberapa program juga menawarkan keuntungan tambahan sesuai ketentuan yang berlaku.
+    </p>
+  </div>
+
+  <div class="faq-item" style="margin-bottom:12px;">
+    <p style="color:var(--muted);">
+      <strong>Q: Bolehkah saya mengundang teman untuk bergabung?</strong><br>
+      A: Tentu saja! Kamu boleh mengajak teman, selama tetap mengikuti aturan komunitas
+      dan tidak melakukan spam. Pastikan mereka membaca aturan sebelum bergabung.
+    </p>
+  </div>
+
+  <div class="faq-item" style="margin-bottom:12px;">
+    <p style="color:var(--muted);">
+      <strong>Q: Siapa yang bisa saya hubungi jika ada kendala?</strong><br>
+      A: Kamu bisa langsung menghubungi admin melalui WhatsApp untuk bantuan teknis,
+      pertanyaan umum, atau laporan terkait aktivitas komunitas.
+    </p>
+  </div>
+
+  <p style="margin-top:8px; color:var(--muted);">
+    FAQ dapat diperbarui sewaktu-waktu sesuai kebutuhan komunitas.
+    Jika pertanyaanmu belum tercantum, silakan hubungi admin.
+  </p>
+</section>
+    </article>
+  </section> 
+  <aside>      
+    <div class="card" id="contact">
+      <h4 style="margin-top:0">Kontak & Sosial</h4>
+      <p class="lead">Klik ikon untuk membuka channel atau kirim pesan.</p>
+    <div class="contacts" aria-hidden="false">
+    <a class="contact-btn" href="https://youtube.com/@TRXrevolution_1" target="_blank" aria-label="YouTube">
+     <svg fill="#ff0000" height="200px" width="200px" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-271 311.2 256 179.8" xml:space="preserve" stroke="#ff0000" stroke-width="0.00256"><g  stroke-width="0"></g><g  stroke-linecap="round" stroke-linejoin="round" stroke="#CCCCCC" stroke-width="2.56"></g><g > <path d="M-59.1,311.2h-167.8c0,0-44.1,0-44.1,44.1v91.5c0,0,0,44.1,44.1,44.1h167.8c0,0,44.1,0,44.1-44.1v-91.5 C-15,355.3-15,311.2-59.1,311.2z M-177.1,450.3v-98.5l83.8,49.3L-177.1,450.3z"></path> </g></svg>
+      <span>YouTube</span>
+    </a>
+<a class="contact-btn" href="https://chat.whatsapp.com/CGpszADOadVBieYarI5nQb" target="_blank" aria-label="WhatsApp">
+  <svg width="20" height="20" viewBox="-2.4 -2.4 28.8 28.8"
+       xmlns="http://www.w3.org/2000/svg" class="icon">
+    <path      d="M19.07,4.93A10,10,0,0,0,3,16.26L2,20.8a1,1,0,0,0,.27.91A1,1,0,0,0,3.2,22L7.74,21A9.89,9.89,0,0,0,12,22a10.61,10.61,0,0,0,1.85-.17,10,10,0,0,0,5.22-16.9Z"
+      fill="none"
+      stroke="#000"
+      stroke-width="1.8"
+      stroke-linejoin="round"
+      stroke-linecap="round">
+    </path>
+    <g>
+      <path id="primary"        d="M19.07,4.93A10,10,0,0,0,3,16.26L2,20.8a1,1,0,0,0,.27.91A1,1,0,0,0,3.2,22L7.74,21A9.89,9.89,0,0,0,12,22a10.61,10.61,0,0,0,1.85-.17,10,10,0,0,0,5.22-16.9Z"
+        fill="#00ff00">
+      </path>   
+      <path id="secondary"        d="M15.68,17a7,7,0,0,1-3-.74l-.16-.08a10.69,10.69,0,0,1-2.71-2,10.52,10.52,0,0,1-2-2.71l-.08-.16A6.36,6.36,0,0,1,7,7.84,1,1,0,0,1,8,7H9.81a1,1,0,0,1,1,.72l.4,1.4a1,1,0,0,1-.25,1l-1,1a9.8,9.8,0,0,0,1.32,1.65,9.42,9.42,0,0,0,1.65,1.32l1-1a1,1,0,0,1,1-.25l1.4.4a1,1,0,0,1,.72,1V16a1,1,0,0,1-.84,1A4.2,4.2,0,0,1,15.68,17Z"
+        fill="#000">
+      </path>
+    </g>
+  </svg>
+  <span>WhatsApp</span>
+</a>
+<a class="contact-btn" href="https://www.tiktok.com/@trxrevolution_1" target="_blank" aria-label="TikTok">
+ <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><g  stroke-width="0"></g><g  stroke-linecap="round" stroke-linejoin="round"></g><g > <path d="M8.45095 19.7926C8.60723 18.4987 9.1379 17.7743 10.1379 17.0317C11.5688 16.0259 13.3561 16.5948 13.3561 16.5948V13.2197C13.7907 13.2085 14.2254 13.2343 14.6551 13.2966V17.6401C14.6551 17.6401 12.8683 17.0712 11.4375 18.0775C10.438 18.8196 9.90623 19.5446 9.7505 20.8385C9.74562 21.5411 9.87747 22.4595 10.4847 23.2536C10.3345 23.1766 10.1815 23.0889 10.0256 22.9905C8.68807 22.0923 8.44444 20.7449 8.45095 19.7926ZM22.0352 6.97898C21.0509 5.90039 20.6786 4.81139 20.5441 4.04639H21.7823C21.7823 4.04639 21.5354 6.05224 23.3347 8.02482L23.3597 8.05134C22.8747 7.7463 22.43 7.38624 22.0352 6.97898ZM28 10.0369V14.293C28 14.293 26.42 14.2312 25.2507 13.9337C23.6179 13.5176 22.5685 12.8795 22.5685 12.8795C22.5685 12.8795 21.8436 12.4245 21.785 12.3928V21.1817C21.785 21.6711 21.651 22.8932 21.2424 23.9125C20.709 25.246 19.8859 26.1212 19.7345 26.3001C19.7345 26.3001 18.7334 27.4832 16.9672 28.28C15.3752 28.9987 13.9774 28.9805 13.5596 28.9987C13.5596 28.9987 11.1434 29.0944 8.96915 27.6814C8.49898 27.3699 8.06011 27.0172 7.6582 26.6277L7.66906 26.6355C9.84383 28.0485 12.2595 27.9528 12.2595 27.9528C12.6779 27.9346 14.0756 27.9528 15.6671 27.2341C17.4317 26.4374 18.4344 25.2543 18.4344 25.2543C18.5842 25.0754 19.4111 24.2001 19.9423 22.8662C20.3498 21.8474 20.4849 20.6247 20.4849 20.1354V11.3475C20.5435 11.3797 21.2679 11.8347 21.2679 11.8347C21.2679 11.8347 22.3179 12.4734 23.9506 12.8889C25.1204 13.1864 26.7 13.2483 26.7 13.2483V9.91314C27.2404 10.0343 27.7011 10.0671 28 10.0369Z" fill="#EE1D52"></path> <path d="M26.7009 9.91314V13.2472C26.7009 13.2472 25.1213 13.1853 23.9515 12.8879C22.3188 12.4718 21.2688 11.8337 21.2688 11.8337C21.2688 11.8337 20.5444 11.3787 20.4858 11.3464V20.1364C20.4858 20.6258 20.3518 21.8484 19.9432 22.8672C19.4098 24.2012 18.5867 25.0764 18.4353 25.2553C18.4353 25.2553 17.4337 26.4384 15.668 27.2352C14.0765 27.9539 12.6788 27.9357 12.2604 27.9539C12.2604 27.9539 9.84473 28.0496 7.66995 26.6366L7.6591 26.6288C7.42949 26.4064 7.21336 26.1717 7.01177 25.9257C6.31777 25.0795 5.89237 24.0789 5.78547 23.7934C5.78529 23.7922 5.78529 23.791 5.78547 23.7898C5.61347 23.2937 5.25209 22.1022 5.30147 20.9482C5.38883 18.9122 6.10507 17.6625 6.29444 17.3494C6.79597 16.4957 7.44828 15.7318 8.22233 15.0919C8.90538 14.5396 9.6796 14.1002 10.5132 13.7917C11.4144 13.4295 12.3794 13.2353 13.3565 13.2197V16.5948C13.3565 16.5948 11.5691 16.028 10.1388 17.0317C9.13879 17.7743 8.60812 18.4987 8.45185 19.7926C8.44534 20.7449 8.68897 22.0923 10.0254 22.991C10.1813 23.0898 10.3343 23.1775 10.4845 23.2541C10.7179 23.5576 11.0021 23.8221 11.3255 24.0368C12.631 24.8632 13.7249 24.9209 15.1238 24.3842C16.0565 24.0254 16.7586 23.2167 17.0842 22.3206C17.2888 21.7611 17.2861 21.1978 17.2861 20.6154V4.04639H20.5417C20.6763 4.81139 21.0485 5.90039 22.0328 6.97898C22.4276 7.38624 22.8724 7.7463 23.3573 8.05134C23.5006 8.19955 24.2331 8.93231 25.1734 9.38216C25.6596 9.61469 26.1722 9.79285 26.7009 9.91314Z" fill="#000000"></path> <path d="M4.48926 22.7568V22.7594L4.57004 22.9784C4.56076 22.9529 4.53074 22.8754 4.48926 22.7568Z" fill="#69C9D0"></path> <path d="M10.5128 13.7916C9.67919 14.1002 8.90498 14.5396 8.22192 15.0918C7.44763 15.7332 6.79548 16.4987 6.29458 17.354C6.10521 17.6661 5.38897 18.9168 5.30161 20.9528C5.25223 22.1068 5.61361 23.2983 5.78561 23.7944C5.78543 23.7956 5.78543 23.7968 5.78561 23.798C5.89413 24.081 6.31791 25.0815 7.01191 25.9303C7.2135 26.1763 7.42963 26.4111 7.65924 26.6334C6.92357 26.1457 6.26746 25.5562 5.71236 24.8839C5.02433 24.0451 4.60001 23.0549 4.48932 22.7626C4.48919 22.7605 4.48919 22.7584 4.48932 22.7564V22.7527C4.31677 22.2571 3.95431 21.0651 4.00477 19.9096C4.09213 17.8736 4.80838 16.6239 4.99775 16.3108C5.4985 15.4553 6.15067 14.6898 6.92509 14.0486C7.608 13.4961 8.38225 13.0567 9.21598 12.7484C9.73602 12.5416 10.2778 12.3891 10.8319 12.2934C11.6669 12.1537 12.5198 12.1415 13.3588 12.2575V13.2196C12.3808 13.2349 11.4148 13.4291 10.5128 13.7916Z" fill="#69C9D0"></path> <path d="M20.5438 4.04635H17.2881V20.6159C17.2881 21.1983 17.2881 21.76 17.0863 22.3211C16.7575 23.2167 16.058 24.0253 15.1258 24.3842C13.7265 24.923 12.6326 24.8632 11.3276 24.0368C11.0036 23.823 10.7187 23.5594 10.4844 23.2567C11.5962 23.8251 12.5913 23.8152 13.8241 23.341C14.7558 22.9821 15.4563 22.1734 15.784 21.2774C15.9891 20.7178 15.9864 20.1546 15.9864 19.5726V3H20.4819C20.4819 3 20.4315 3.41188 20.5438 4.04635ZM26.7002 8.99104V9.9131C26.1725 9.79263 25.6609 9.61447 25.1755 9.38213C24.2352 8.93228 23.5026 8.19952 23.3594 8.0513C23.5256 8.1559 23.6981 8.25106 23.8759 8.33629C25.0192 8.88339 26.1451 9.04669 26.7002 8.99104Z" fill="#69C9D0"></path> </g></svg>
+  <span>TikTok</span>
+</a>
+  </div>
+      <div style="margin-top:12px; color:var(--muted); font-size:13px">Alamat singkat: Online & Komunitas</div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h4 style="margin-top:0">Notifikasi & Update</h4>
+      <p style="color:var(--muted)">Berita dan update acara akan dipublikasikan di kanal resmi. Aktifkan notifikasi di YouTube agar tidak ketinggalan.</p>
+    </div><hr style="border: none; border-top: 2px solid #ff004936; margin: 2rem 0;">  
+  </aside>
+</main>
+  <footer class="border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-10 text-sm text-neutral-400 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p>© <span id="nav.main-nav"></span> TRXrevolution. All rights reserved.</p>
+      <div class="flex gap-4">
+        <a href="#" class="back-top">Kembali ke atas ↑</a>
+      </div>
+    </div>
+  </footer>
+  </div>
+<button id="themeToggle" class="theme-toggle" aria-label="Ganti Tema">
+ <svg id="iconMoon" class="show" viewBox="0 0 24 24" fill="none" 
+     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M21 12.79A9 9 0 1 1 11.21 3 
+           7 7 0 0 0 21 12.79z"/>
+</svg>
+  <svg id="iconSun" class="hide" viewBox="0 0 24 24" fill="none" 
+     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="5"/>
+  <line x1="12" y1="1" x2="12" y2="3"/>
+  <line x1="12" y1="21" x2="12" y2="23"/>
+  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+  <line x1="1" y1="12" x2="3" y2="12"/>
+  <line x1="21" y1="12" x2="23" y2="12"/>
+  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+</svg>
+</button>
+
+<script>
+    document.getElementById('nav.main-nav').textContent = new Date().getFullYear();
+
+
+    const video1 = document.getElementById('video1');
+  const video2 = document.getElementById('video2');
+
+  video1.addEventListener('ended', () => {
+    video1.style.display = 'none'; // sembunyikan video pertama
+    video2.style.display = 'block'; // tampilkan video kedua
+    video2.play(); // mulai video kedua
+  });
+
+    function toggleTRXbotKeterangan(event) {
+  event.preventDefault();
+  const box = document.getElementById("keteranganTRXbot");
+
+  if (!box.classList.contains("open")) {
+    box.style.display = "block";
+    box.classList.add("open");
+  } else {
+    box.classList.remove("open");
+    setTimeout(() => {
+      box.style.display = "none";
+    }, 300);
+  }
+}
+    // === THEME SWITCHER (smooth) ===
+const themeBtn = document.getElementById('themeToggle');
+const moon = document.getElementById('iconMoon');
+const sun = document.getElementById('iconSun');
+
+// cek tema terakhir (localStorage)
+let currentTheme = localStorage.getItem('trx-theme') || 'dark';
+applyTheme(currentTheme);
+
+themeBtn.addEventListener('click', () => {
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  applyTheme(currentTheme);
+  localStorage.setItem('trx-theme', currentTheme);
+});
+
+function applyTheme(mode){
+  document.body.classList.remove('theme-dark','theme-light');
+  document.body.classList.add(`theme-${mode}`);
+
+  if(mode === 'dark'){
+    moon.classList.remove('hide'); moon.classList.add('show');
+    sun.classList.remove('show'); sun.classList.add('hide');
+  } else {
+    sun.classList.remove('hide'); sun.classList.add('show');
+    moon.classList.remove('show'); moon.classList.add('hide');
+  }
+}
+  // semua link internal (#...)
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', function() {
+    const targetId = this.getAttribute('href').substring(1);
+    const targetEl = document.getElementById(targetId);
+
+    if (targetEl) {
+      // reset semua heading biar nggak dobel kilau
+      document.querySelectorAll('[id] h1, [id] h2, [id] h3, [id] h4, [id] h5, [id] h6')
+        .forEach(h => h.classList.remove('highlighted'));
+
+      // trigger animasi ke heading target
+      const heading = targetEl.querySelector('h1, h2, h3, h4, h5, h6');
+      if (heading) {
+        heading.classList.remove('highlighted'); // reset
+        void heading.offsetWidth;                // reflow hack
+        heading.classList.add('highlighted');    // aktifkan lagi
+      }
+    }
+  });
+});
+  
+ function toggleText() {
+    const dots = document.getElementById("dots");
+    const moreText = document.getElementById("more");
+    const btnText = document.getElementById("toggleBtn");
+
+    if (dots.style.display === "none") {
+      dots.style.display = "inline";
+      moreText.style.display = "none";
+      btnText.textContent = "Tampilkan selebihnya";
+    } else {
+      dots.style.display = "none";
+      moreText.style.display = "inline";
+      btnText.textContent = "Sembunyikan";
+    }
+  }
+    function toggleTRXbotKeterangan(event) {
+    event.preventDefault();
+    const box = document.getElementById("keteranganTRXbot");
+
+    if (box.style.display === "none" || box.style.maxHeight === "0px") {
+      box.style.display = "block";
+      box.style.maxHeight = "300px";
+      box.style.padding = "10px";
+    } else {
+      box.style.maxHeight = "0px";
+      setTimeout(() => {
+        box.style.display = "none";
+      }, 300);
+    }
+  }
+  const dotsBtn = document.getElementById('dotsBtn');
+  const dotDropdown = document.getElementById('dotDropdown');
+
+  // buka / tutup saat tombol diklik
+  dotsBtn.addEventListener('click', (e)=>{
+    e.stopPropagation(); // cegah klik ikut dianggap "klik luar"
+    const expanded = dotsBtn.getAttribute('aria-expanded') === 'true';
+    dotsBtn.setAttribute('aria-expanded', String(!expanded));
+    dotDropdown.style.display = expanded ? 'none':'block';
+  });
+
+  // tutup kalau klik di luar dropdown
+  document.addEventListener('click', (e)=>{
+    if(!dotDropdown.contains(e.target) && !dotsBtn.contains(e.target)){
+      dotDropdown.style.display='none';
+      dotsBtn.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // tutup dengan ESC
+  dotsBtn.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape'){
+      dotDropdown.style.display='none';
+      dotsBtn.setAttribute('aria-expanded','false');
+      dotsBtn.blur();
+    }
+  });
+  const submenuBtn = document.getElementById('submenuBtn');
+const submenuContent = document.getElementById('submenuContent');
+
+submenuBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const isVisible = submenuContent.style.display === 'flex';
+  submenuContent.style.display = isVisible ? 'none' : 'flex';
+});
+
+// kalau klik di luar submenu → otomatis tutup
+document.addEventListener('click', (e) => {
+  if (!submenuContent.contains(e.target) && !submenuBtn.contains(e.target)) {
+    submenuContent.style.display = 'none';
+  }
+});
+</script></body>
+</html>
